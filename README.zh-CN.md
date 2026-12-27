@@ -2,6 +2,8 @@
 
 本项目是可复现的离线可靠性控制层原型，而不是另一个聊天壳。它用真实本地子进程、SQLite WAL、任务依赖、租约防重放、内容摘要与独立验收，将普通任务成功、失败阻断、断线接续和结果证据清楚展示。
 
+**[直接打开互动演示](https://makooslee.github.io/AgentContractLab/)** · [中文验收面板](https://makooslee.github.io/AgentContractLab/dashboard-zh.html) · [中英文演示文稿](https://makooslee.github.io/AgentContractLab/overview.html)
+
 ![真实工作台验收截图](docs/media/dashboard-zh.png)
 
 [演示使用说明](docs/README.md) · [真实回放视频（MP4）](docs/media/replay.mp4) · [中英文演示文稿](docs/overview.html) · [原始验收记录](docs/proof.json)

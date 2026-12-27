@@ -6,6 +6,8 @@ AgentContractLab is designed to answer a simple question: can a team of agents r
 
 ## See the demo
 
+**[Open the live interactive replay](https://makooslee.github.io/AgentContractLab/)** · [Chinese dashboard](https://makooslee.github.io/AgentContractLab/dashboard-zh.html) · [Presentation](https://makooslee.github.io/AgentContractLab/overview.html)
+
 ![Actual offline reliability replay](docs/media/workbench-final.png)
 
 [Demo instructions](docs/README.md) · [Recorded demo video (MP4)](docs/media/replay.mp4) · [Bilingual overview](docs/overview.html) · [Recorded evidence](docs/proof.json)
