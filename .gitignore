@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-*
+*.log
+.env
+.env.*
+demo-local/
+demo-*/
+.DS_Store

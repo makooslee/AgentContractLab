@@ -1,0 +1,32 @@
+{
+  "claude_code": {
+    "version": "2.1.358 (Claude Code)",
+    "flags_observed": {
+      "--resume": true,
+      "--session-id": true,
+      "--input-format": true,
+      "--output-format": true,
+      "--model": true,
+      "--permission-mode": true
+    },
+    "stream_json_advertised": true,
+    "model_calls": 0,
+    "live_adapter_enabled": false
+  },
+  "antigravity": {
+    "version": "1.6.4",
+    "flags_observed": {
+      "--conversation": true,
+      "--resume": true,
+      "--input-format": true,
+      "--output-format": true,
+      "--model": true,
+      "--sandbox": true
+    },
+    "stream_json_advertised": true,
+    "model_calls": 0,
+    "live_adapter_enabled": false
+  },
+  "checked_at": "2026-12-27T09:44:26.197435+00:00",
+  "boundary": "Help only. Does not prove live provider, model identity, permission or exactly-once semantics. Codex not queried."
+}
