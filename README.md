@@ -51,4 +51,4 @@ This alpha includes 37 unit tests and a reproducible nine-check integration demo
 - Test independent isolated runners and immutable artifact boundaries on supported operating systems.
 - Add a public benchmark and solicit feedback from developers with genuine multi-agent workflows.
 
-MIT license. No endorsement by model providers is implied.
+Current source-available license: [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). The first release, `v0.1.0-alpha`, was published under MIT and retains its original license. The project is not OSI Open Source under MITNC. Independent users may use their own tools for non-Anthropic purposes as described by the license. No endorsement by model providers is implied.
