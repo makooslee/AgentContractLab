@@ -4,6 +4,16 @@
 
 AgentContractLab is designed to answer a simple question: can a team of agents recover from interruption and prove its work before downstream tasks proceed? This first alpha runs entirely locally using a deterministic worker fixture and the Python standard library. No provider keys, AI calls, or external services are required.
 
+## See the demo
+
+![Actual offline reliability replay](docs/media/workbench-final.png)
+
+[Demo instructions](docs/README.md) · [Recorded demo video (MP4)](docs/media/replay.mp4) · [Bilingual overview](docs/overview.html) · [Recorded evidence](docs/proof.json)
+
+This is an independent local Python workbench and reliability layer, **not a shipped plugin, Skill, MCP server, or model provider**. It is for developers who already coordinate multiple coding agents and want an independently checked completion gate. The included runnable fixture deliberately crashes after a durable commit, then demonstrates resuming without repeating that fixture operation. A failing prerequisite blocks publishing. These examples do not execute real external-model tasks.
+
+The web demo replays a verified local controlled run: actual worker failure, persistence, dependency blocking, independent evidence and restart recovery. It is intentionally not a live AI model.
+
 ## Quick start
 
 Requires Python 3.9+ and a POSIX host (Linux or macOS). From a clean checkout:
@@ -36,6 +46,18 @@ Open `demo-local/dashboard.html` with your browser. `demo-local` must be a new d
 - A content-addressed snapshot store: seal before registering a command contract. The checker command binds the exact resolved snapshot path; replacing it with a different path intentionally fails verification.
 - A real child-process fixture with a persisted request ledger. The demo kills the worker after a durable commit but before its response and resumes the same session without executing the fixture twice.
 - A fixed dependency DAG: only independently verified dependencies unblock downstream tasks.
+
+## Where it fits with Orca, Multica, or T3
+
+An orchestrator can own task assignment, terminal/worktree lifecycle and agent sessions. A reliability layer can accept a normalized task contract, persist an execution ID, verify an immutable artifact, and return a gate decision. AgentContractLab demonstrates those mechanics locally. There is **no verified native adapter** for Orca, Multica, or T3 in this alpha; the integration interface and example workflow are described in the [demo guide](docs/README.md). Do not install it as a plugin or MCP server yet.
+
+## Repository map
+
+- `demo_reliable_pipeline.py`: runnable controlled scenario and output generation.
+- `state_kernel_candidate.py`, `integrated_kernel_candidate.py`, `dependency_controller.py`: local task and dependency state.
+- `artifact_snapshot.py`, `secure_receipts_candidate.py`, `evidence_gate.py`: evidence and acceptance primitives.
+- `session_adapter_fixture.py`, `fixture_session_worker.py`: deterministic local subprocess, not a vendor connector.
+- `test_*.py`: reproducible unit checks; `docs/`: public-facing demo, recorded evidence, images and video.
 
 ## Important limits
 

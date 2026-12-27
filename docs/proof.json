@@ -1,0 +1,240 @@
+{
+  "mode": "REAL_LOCAL_CONTROLLED_FIXTURE",
+  "production_ready": false,
+  "model_calls": 0,
+  "graph": {
+    "plan": [],
+    "build": [
+      "plan"
+    ],
+    "review": [
+      "build"
+    ],
+    "broken": [
+      "plan"
+    ],
+    "publish": [
+      "broken"
+    ]
+  },
+  "tasks": {
+    "plan": {
+      "state": "verified",
+      "waiting_for": [],
+      "blocked_by": [],
+      "ready": false
+    },
+    "broken": {
+      "state": "failed",
+      "waiting_for": [],
+      "blocked_by": [],
+      "ready": false
+    },
+    "build": {
+      "state": "verified",
+      "waiting_for": [],
+      "blocked_by": [],
+      "ready": false
+    },
+    "publish": {
+      "state": "queued",
+      "waiting_for": [
+        "broken"
+      ],
+      "blocked_by": [
+        "broken"
+      ],
+      "ready": false
+    },
+    "review": {
+      "state": "verified",
+      "waiting_for": [],
+      "blocked_by": [],
+      "ready": false
+    }
+  },
+  "checks": [
+    {
+      "name": "依赖未验收时拒绝执行",
+      "passed": true,
+      "detail": "build"
+    },
+    {
+      "name": "同一常驻进程两次请求",
+      "passed": true,
+      "detail": "PID 55172"
+    },
+    {
+      "name": "故障注入：提交后未收到回执",
+      "passed": true,
+      "detail": "exit 88"
+    },
+    {
+      "name": "原会话恢复，无重复执行",
+      "passed": true,
+      "detail": "3 durable executions"
+    },
+    {
+      "name": "独立验收后放行下游",
+      "passed": true,
+      "detail": "plan → build"
+    },
+    {
+      "name": "快照与源文件隔离",
+      "passed": true,
+      "detail": "SHA-256 bed1129cadc5"
+    },
+    {
+      "name": "构建与复核真实验收",
+      "passed": true,
+      "detail": "2 independent subprocess checks"
+    },
+    {
+      "name": "失败阻断发布",
+      "passed": true,
+      "detail": "publish remains queued, not executed"
+    },
+    {
+      "name": "重启后状态完全保留",
+      "passed": true,
+      "detail": "SQLite durable journal"
+    }
+  ],
+  "events": [
+    {
+      "seq": 1,
+      "task": "plan",
+      "kind": "queued",
+      "id": "plan:queue"
+    },
+    {
+      "seq": 2,
+      "task": "build",
+      "kind": "queued",
+      "id": "build:queue"
+    },
+    {
+      "seq": 3,
+      "task": "review",
+      "kind": "queued",
+      "id": "review:queue"
+    },
+    {
+      "seq": 4,
+      "task": "broken",
+      "kind": "queued",
+      "id": "broken:queue"
+    },
+    {
+      "seq": 5,
+      "task": "publish",
+      "kind": "queued",
+      "id": "publish:queue"
+    },
+    {
+      "seq": 6,
+      "task": "plan",
+      "kind": "running",
+      "id": "plan:run"
+    },
+    {
+      "seq": 7,
+      "task": "plan",
+      "kind": "claimed_done",
+      "id": "plan:claim"
+    },
+    {
+      "seq": 8,
+      "task": "plan",
+      "kind": "verified",
+      "id": "plan:verify"
+    },
+    {
+      "seq": 9,
+      "task": "build",
+      "kind": "running",
+      "id": "build:run"
+    },
+    {
+      "seq": 10,
+      "task": "build",
+      "kind": "claimed_done",
+      "id": "build:claim"
+    },
+    {
+      "seq": 11,
+      "task": "build",
+      "kind": "verified",
+      "id": "build:verify"
+    },
+    {
+      "seq": 12,
+      "task": "review",
+      "kind": "running",
+      "id": "review:run"
+    },
+    {
+      "seq": 13,
+      "task": "review",
+      "kind": "claimed_done",
+      "id": "review:claim"
+    },
+    {
+      "seq": 14,
+      "task": "review",
+      "kind": "verified",
+      "id": "review:verify"
+    },
+    {
+      "seq": 15,
+      "task": "broken",
+      "kind": "running",
+      "id": "broken:run"
+    },
+    {
+      "seq": 16,
+      "task": "broken",
+      "kind": "claimed_done",
+      "id": "broken:claim"
+    },
+    {
+      "seq": 17,
+      "task": "broken",
+      "kind": "failed",
+      "id": "broken:fail"
+    }
+  ],
+  "durable_fixture_executions": 3,
+  "capabilities": {
+    "claude_code": {
+      "version": "2.1.358 (Claude Code)",
+      "flags_observed": {
+        "--resume": true,
+        "--session-id": true,
+        "--input-format": true,
+        "--output-format": true,
+        "--model": true,
+        "--permission-mode": true
+      },
+      "stream_json_advertised": true,
+      "model_calls": 0,
+      "live_adapter_enabled": false
+    },
+    "antigravity": {
+      "version": "1.6.4",
+      "flags_observed": {
+        "--conversation": true,
+        "--resume": true,
+        "--input-format": true,
+        "--output-format": true,
+        "--model": true,
+        "--sandbox": true
+      },
+      "stream_json_advertised": true,
+      "model_calls": 0,
+      "live_adapter_enabled": false
+    },
+    "checked_at": "2026-12-27T09:44:26.197435+00:00",
+    "boundary": "Help only. Does not prove live provider, model identity, permission or exactly-once semantics. Codex not queried."
+  }
+}

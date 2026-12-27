@@ -47,6 +47,6 @@ class SnapshotTests(unittest.TestCase):
     def test_reject_oversize_and_nonprivate_store(self):
         self.file.write_bytes(b'x'*100001)
         with self.assertRaises(ValueError):self.store.seal(self.file)
-        p=self.root/'bad';p.mkdir(mode=0o755)
+        p=self.root/'bad';p.mkdir(mode=0o755);p.chmod(0o755)
         with self.assertRaises(ValueError):SnapshotStore(p)
 if __name__=='__main__':unittest.main()
