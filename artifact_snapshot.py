@@ -12,7 +12,7 @@ import stat
 
 MAX_BYTES=100_000
 
-def _stable_read(fd):
+def _stable_read(fd, *, check_ctime=True):
     before=os.fstat(fd)
     if not stat.S_ISREG(before.st_mode) or before.st_size>MAX_BYTES:
         raise ValueError('bounded regular file required')
@@ -22,7 +22,7 @@ def _stable_read(fd):
         if not b:break
         chunks.append(b);remaining-=len(b)
     after=os.fstat(fd)
-    identity=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)
+    identity=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,stat.S_IMODE(x.st_mode),x.st_uid)+( (x.st_ctime_ns,) if check_ctime else () )
     data=b''.join(chunks)
     if len(data)>MAX_BYTES or len(data)!=before.st_size or identity(before)!=identity(after):
         raise ValueError('artifact changed while sealing')
@@ -46,7 +46,10 @@ class SnapshotStore:
             s=os.fstat(fd)
             if s.st_uid!=os.getuid() or stat.S_IMODE(s.st_mode)!=0o400:
                 raise ValueError('snapshot permission changed')
-            raw=_stable_read(fd)
+            # A concurrent publisher can unlink its temporary hard-link, changing
+            # ctime/link count without altering bytes. Digest and fd identity,
+            # size, mtime, owner and mode still independently guard snapshots.
+            raw=_stable_read(fd,check_ctime=False)
             if hashlib.sha256(raw).hexdigest()!=digest:raise ValueError('snapshot digest mismatch')
             return raw
         finally:os.close(fd)

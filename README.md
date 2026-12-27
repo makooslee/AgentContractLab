@@ -43,7 +43,7 @@ Open `demo-local/dashboard.html` with your browser. `demo-local` must be a new d
 
 ## Validation
 
-This alpha includes 36 unit tests and a reproducible nine-check integration demo. The tests cover replay rejection, invalid identities, stale leases, artifact tampering, ambiguous command paths, dependency cycles and failure propagation. Results are scoped to the included offline fixture, not externally deployed models. See [SECURITY.md](SECURITY.md) for the trust boundary and [中文说明](README.zh-CN.md) for a Chinese overview.
+This alpha includes 37 unit tests and a reproducible nine-check integration demo. The tests cover replay rejection, invalid identities, stale leases, artifact tampering, ambiguous command paths, dependency cycles and failure propagation. Results are scoped to the included offline fixture, not externally deployed models. See [SECURITY.md](SECURITY.md) for the trust boundary and [中文说明](README.zh-CN.md) for a Chinese overview.
 
 ## Roadmap
 

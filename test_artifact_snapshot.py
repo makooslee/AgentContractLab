@@ -24,6 +24,13 @@ class SnapshotTests(unittest.TestCase):
             digests=list(pool.map(lambda _:self.store.seal(self.file),range(16)))
         self.assertEqual(len(set(digests)),1)
         self.assertEqual(len(list((self.root/'private').iterdir())),1)
+    def test_parallel_seal_repeated_fresh_digests(self):
+        for i in range(25):
+            self.file.write_bytes(("AGENTLAB: "+str(i)).encode())
+            with concurrent.futures.ThreadPoolExecutor(8) as pool:
+                got=list(pool.map(lambda _:self.store.seal(self.file), range(16)))
+            self.assertEqual(len(set(got)),1)
+            self.assertEqual(self.store.read(got[0]),self.file.read_bytes())
     def test_real_snapshot_verification_then_worker_mutation(self):
         digest=self.store.seal(self.file);p=self.store.path_for(digest)
         key=secrets.token_bytes(32)
